@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learn Objects</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { font-family: sans-serif; text-align: center; background: #f9f9f9; margin: 0; }
+  header { background: #4cafef; padding: 1rem; color: white; font-size: 1.2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; padding: 1rem; }
+  .card { background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); cursor: pointer; }
+  .card img { width: 100%; height: auto; }
+  .lang-toggle { margin: 1rem; padding: 0.5rem 1rem; background: #ff9800; color: white; border: none; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<header>Learn Objects</header>
+<button class="lang-toggle" onclick="toggleLang()">Language: <span id="langName">Italian</span></button>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const objects = [
+  { en: "pear", it: "pera", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Pear_DS.jpg/320px-Pear_DS.jpg" },
+  { en: "apple", it: "mela", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/320px-Red_Apple.jpg" },
+  { en: "car", it: "macchina", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/RedCar.jpg/320px-RedCar.jpg" }
+];
+
+let lang = "it"; // default Italian
+
+function toggleLang(){
+  lang = (lang === "it") ? "en" : "it";
+  document.getElementById("langName").textContent = (lang === "it") ? "Italian" : "English";
+  render();
+}
+
+function speak(text){
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = (lang === "it") ? "it-IT" : "en-US";
+  speechSynthesis.speak(utterance);
+}
+
+function render(){
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  objects.forEach(obj => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<img src="${obj.img}" alt="${obj[lang]}"><h3>${obj[lang]}</h3>`;
+    div.onclick = () => speak(obj[lang]);
+    grid.appendChild(div);
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
